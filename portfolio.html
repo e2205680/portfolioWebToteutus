@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+
+  <!-- SEO elements -->
+  <title>Rorouni Kenshin | Battōsai Himura Portfolio</title>
+  <meta name="description" content="A simple portfolio page about Rorouni Kenshin, also known as Battōsai Himura, his skills, philosophy, and journey into the modern era." />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <style>
+    body {
+      font-family: Arial, Helvetica, sans-serif;
+      background-color: #f4f4f4;
+      color: #222;
+      margin: 0;
+    }
+
+    header {
+      background-color: #5a2a82; 
+      color: white;
+      padding: 1.5rem;
+      text-align: center;
+    }
+
+    main {
+      max-width: 1000px;
+      margin: 2rem auto;
+      padding: 1rem;
+      background-color: white;
+    }
+
+    section {
+      margin-bottom: 2.5rem;
+    }
+
+    h2 {
+      color: #5a2a82;
+      margin-bottom: 0.5rem;
+    }
+
+    p {
+      margin-bottom: 1rem;
+    }
+
+    /* Introduction images */
+    .intro-images {
+      display: flex;
+      gap: 1rem;
+      margin-top: 1.5rem;
+    }
+
+    .intro-images img {
+      width: 100%;
+      border-radius: 4px;
+    }
+
+    .intro-box {
+      flex: 1;
+    }
+
+    /*Skills images */
+    .skills-container {
+      display: flex;
+      gap: 1rem;
+    }
+
+    .skill-card {
+      flex: 1;
+      display: flex;
+      border: 1px solid #ccc;
+      border-radius: 4px;
+      overflow: hidden;
+      background-color: #fafafa;
+    }
+
+    .skill-text {
+      padding: 1rem;
+      width: 60%;
+    }
+
+    .skill-image {
+      width: 40%;
+    }
+
+    .skill-image img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .more-btn {
+      margin-top: 1.5rem;
+      padding: 0.6rem 1.2rem;
+      background-color: #5a2a82;
+      color: white;
+      border: none;
+      cursor: pointer;
+      border-radius: 4px;
+    }
+
+    .more-btn:hover {
+      background-color: #452060;
+    }
+
+    footer {
+      text-align: center;
+      background-color: #222;
+      color: white;
+      padding: 1rem;
+      font-size: 0.9rem;
+    }
+
+    /* Making the page Responsive */
+    @media (max-width: 768px) {
+      .intro-images,
+      .skills-container {
+        flex-direction: column;
+      }
+
+      .skill-card {
+        flex-direction: column;
+      }
+
+      .skill-text,
+      .skill-image {
+        width: 100%;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <header>
+    <h1>Rorouni Kenshin</h1>
+    <p>Battōsai Himura</p>
+  </header>
+
+  <main>
+    <!-- INTRODUCTION -->
+    <section>
+      <h2>Introduction</h2>
+      <p>
+        Rorouni Kenshin, once known as the legendary assassin Battōsai Himura,
+        now lives in a modern era while still carrying the weight of his past.
+      </p>
+      <p>
+        After the Meiji Restoration, he swore an oath never to kill again,
+        choosing instead to protect the innocent and uphold peace.
+      </p>
+      <p>
+        Though time has moved forward, his ideals, discipline, and sword
+        techniques remain unchanged.
+      </p>
+      <p>
+        Kenshin continues his journey as a wandering swordsman, adapting his
+        philosophy of redemption to the present world.
+      </p>
+
+      <p id="age-text"></p>
+
+      <div class="intro-images">
+        <div class="intro-box">
+          <img src="pic_1.jpg" alt="Kenshin wandering with his sword">
+        </div>
+        <div class="intro-box">
+          <img src="pic_2.jpg" alt="Battosai Kenshin in battle stance">
+        </div>
+        <div class="intro-box">
+          <img src="pic_3.jpg" alt="Kenshin calm and reflective">
+        </div>
+      </div>
+    </section>
+
+    <!-- SKILLS -->
+    <section>
+      <h2>Skills & Techniques</h2>
+
+      <div class="skills-container" id="skillsContainer">
+        <!-- Cards injected by JavaScript -->
+      </div>
+
+      <button class="more-btn" onclick="showMoreSkills()">More Pics</button>
+    </section>
+
+    <!-- Hobbies & Interest -->
+    <section>
+      <h2>Hobbies & Interests</h2>
+      <p>Much like a cherry blossom tree, Kenshin's interests reflect balance, peace, and the fleeting beauty of life.</p>
+      <div class="tree-container">
+        <img src="cherry_tree.PNG" alt="Japanese cherry blossom tree" />
+        <div class="hobby h1">Helping others</div>
+        <div class="hobby h2">Meditation</div>
+        <div class="hobby h3">Sword maintenance</div>
+        <div class="hobby h4">Traveling</div>
+        <div class="hobby h5">Cooking</div>
+        <div class="hobby h6">Teaching sword ethics</div>
+        <div class="hobby h7">Studying history</div>
+        <div class="hobby h8">Quiet reflection</div>
+        <div class="hobby h9">Protecting the weak</div>
+        <div class="hobby h10">Training discipline</div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    © 2025 | Rorouni Kenshin Fan Portfolio
+  </footer>
+
+  <script>
+    // Calculating Age
+    // Birthdate assumption: June 20, 1997
+    const birthDate = new Date(1997, 5, 20);
+    const today = new Date();
+
+    let age = today.getFullYear() - birthDate.getFullYear();
+    if (
+      today.getMonth() < birthDate.getMonth() ||
+      (today.getMonth() === birthDate.getMonth() &&
+        today.getDate() < birthDate.getDate())
+    ) {
+      age--;
+    }
+
+    document.getElementById("age-text").textContent =
+      `Kenshin is ${age}-year-old.`;
+
+    // -------- SKILLS DATA --------
+    const skills = [
+      "Hiten Mitsurugi-ryū",
+      "Ryūtsuisen",
+      "Sōryūsen",
+      "Amakakeru Ryū no Hirameki",
+      "Kuzuryūsen",
+      "Ryūkansen",
+      "Tatsumi",
+      "Gatotsu Counter Techniques",
+      "Advanced Battōjutsu"
+    ];
+
+    let currentIndex = 0;
+    const skillsContainer = document.getElementById("skillsContainer");
+
+    function renderSkills() {
+      skillsContainer.innerHTML = "";
+
+      for (let i = 0; i < 3; i++) {
+        const skillIndex = (currentIndex + i) % skills.length;
+
+        const card = document.createElement("div");
+        card.className = "skill-card";
+
+        card.innerHTML = `
+          <div class="skill-text">
+            <h3>${skills[skillIndex]}</h3>
+            <p>
+              A mastered technique of the Hiten Mitsurugi-ryū, refined through
+              years of combat and discipline, adapted for non-lethal combat.
+            </p>
+          </div>
+          <div class="skill-image">
+            <img src="Kuva_${skillIndex + 1}.jpg"
+                 alt="${skills[skillIndex]} technique image">
+          </div>
+        `;
+
+        skillsContainer.appendChild(card);
+      }
+    }
+
+    function showMoreSkills() {
+      currentIndex += 3;
+      if (currentIndex >= skills.length) {
+        currentIndex = 0;
+      }
+      renderSkills();
+    }
+
+    // Initial render
+    renderSkills();
+  </script>
+</body>
+</html>
